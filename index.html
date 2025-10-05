@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>استمارة دعم وتطوير الهيئة التعليمية</title>
+<style>
+body { font-family:'Cairo', Arial, sans-serif; background: linear-gradient(135deg,#c6d8d3 0%,#99b7b9 100%); margin:20px; color:#12343b;}
+header {display:flex; align-items:center; justify-content:space-between; background:#034748; color:#fff; padding:15px 20px; border-radius:12px; margin-bottom:10px;}
+#logoPreview {max-width:120px; height:auto; border-radius:8px; background:#fff; cursor:pointer;}
+#schoolLogo {display:none;}
+.header-text {flex-grow:3; text-align:center;}
+.header-text div {font-weight:bold; margin:4px 0;}
+input.header-input {border:none; border-bottom:1px solid #fff; background:none; color:#fff; font-weight:bold; font-size:1em; text-align:center; width:70%; margin:0 auto;}
+.header-right {flex-grow:2; font-size:0.9em; padding-left:20px; text-align:left;}
+.header-right label {display:block; margin-top:12px; color:#fff;}
+.header-right input {width:100%; border:none; border-bottom:1px solid #fff; background:none; color:#fff; font-weight:bold; padding:4px 0;}
+h1.title-main {text-align:center; color:#034748; margin-bottom:20px; font-weight:bold;}
+h2 {color:#034748; margin-bottom:10px;}
+.section {background:#e6f2f1; box-shadow:0 4px 6px rgba(3,71,72,0.15); padding:20px; border-radius:12px; margin-bottom:25px; border:1px solid #a3c1bf;}
+.row-fields {display:flex; flex-wrap:wrap; gap:15px 20px; align-items:center; justify-content: space-between;}
+.row-fields label {min-width: 110px;}
+.row-fields input, .row-fields select {min-width: 170px; max-width: 25%;}
+table {width:100%; border-collapse:collapse; margin-top:10px;}
+th, td {border:1px solid #a3c1bf; padding:10px; text-align:center; font-size:0.95em; vertical-align:middle; background:#cce7e4; color:#034748;}
+th {background:#56b2af; color:#e6f2f1;}
+input[type="radio"] {transform: scale(1.2); margin:0 10px;}
+textarea.recommendations {width:100%; min-height:140px; padding:10px; font-size:1em; border-radius:7px; border:1px solid #a3c1bf; resize:vertical;}
+label.inline {display:inline-block; margin-left:15px; font-weight:bold; width:120px; text-align:right;}
+.button-group {display:flex; gap:15px; justify-content:flex-start; margin-top:20px; flex-wrap:wrap;}
+button {background:#034748; border:none; color:#e6f2f1; padding:12px 25px; border-radius:8px; cursor:pointer; font-size:1em; transition:background 0.3s ease;}
+button:hover {background:#02665e;}
+footer {text-align:center; margin-top:40px; font-weight:bold; color:#034748;}
+canvas.signature-pad {border:1px solid #a3c1bf; border-radius:7px; background-color:#fff; touch-action:none; width:100%; height:140px; box-sizing:border-box;}
+.support-section {display:none; background:#fff0f0; border:1px solid #e60000; color:#a60000; padding:10px; margin-top:10px; border-radius:7px;}
+.support-section a {color:#a60000; text-decoration:underline;}
+@media print {body, .section, table, th, td, textarea.recommendations {-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;} .support-section {page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+    <label for="schoolLogo" style="cursor:pointer; max-width:120px;">
+      <img id="logoPreview" src="" alt="شعار المدرسة" />
+      <input type="file" id="schoolLogo" accept="image/*" style="display:none" onchange="previewLogo(event)" />
+    </label>
+    <div class="header-text">
+      <div>وزارة التعليم</div>
+      <div><input type="text" name="educationDept" placeholder="إدارة التعليم بالمنطقة الشرقية" class="header-input"/></div>
+      <div><input type="text" name="schoolName" placeholder="اسم المدرسة" class="header-input"/></div>
+    </div>
+    <div class="header-right">
+      <label>وكيل المدرسة:</label>
+      <input type="text" name="schoolAgent" value="مصطفى بن أحمد بوحسن" />
+      <label>مدير المدرسة:</label>
+      <input type="text" name="schoolPrincipal" value="يوسف بن أحمد الزقعان" />
+    </div>
+  </div>
+</header>
+<h1 class="title-main">استمارة دعم وتطوير الهيئة التعليمية</h1>
+<form id="evaluationForm" autocomplete="off">
+  <div class="section row-fields">
+    <label for="teacherName">اسم المعلم/ة:</label>
+    <input type="text" id="teacherName" name="teacherName" required>
+    <label for="teacherSpecialty">التخصص:</label>
+    <input type="text" id="teacherSpecialty" name="teacherSpecialty">
+    <label for="classRoom">الصف / الفصل:</label>
+    <input type="text" id="classRoom" name="classRoom">
+    <label for="lessonTitle">عنوان الدرس:</label>
+    <input type="text" id="lessonTitle" name="lessonTitle">
+  </div>
+  <div class="section row-fields" style="margin-top: 10px;">
+    <label for="visitDate">تاريخ الزيارة:</label>
+    <input type="date" id="visitDate" name="visitDate" required>
+    <label for="visitNumber">رقم الزيارة:</label>
+    <select name="visitNumber" id="visitNumber" required>
+      <option value="">اختر</option><option value="1">1</option><option value="2">2</option>
+      <option value="3">3</option><option value="4">4</option>
+    </select>
+    <label for="visitorName">اسم الزائر / المقيم:</label>
+    <input type="text" id="visitorName" name="visitorName" required>
+  </div>
+  <h2 style="color:#034748; text-align:right; margin-bottom: 10px; font-size: 1.2em;">التعليم والتعلم</h2>
+  <div class="section">
+  <table>
+    <thead><tr><th>العنصر</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      <tr><td>يخطط المعلم للدرس بمنهجية علمية واضحة بما يتوائم مع تشخيص واقع المتعلمين</td>
+        <td><input type="radio" name="plan1" value="1" required></td>
+        <td><input type="radio" name="plan1" value="2"></td>
+        <td><input type="radio" name="plan1" value="3"></td>
+        <td><input type="radio" name="plan1" value="4"></td></tr>
+      <tr><td>يخطط للأنشطة الصفية والغير صفية</td>
+        <td><input type="radio" name="plan2" value="1" required></td>
+        <td><input type="radio" name="plan2" value="2"></td>
+        <td><input type="radio" name="plan2" value="3"></td>
+        <td><input type="radio" name="plan2" value="4"></td></tr>
+      <tr><td>تفهم الخصائص النفسية للمرحلة العمرية التي يقوم بتدريسها</td>
+        <td><input type="radio" name="plan3" value="1" required></td>
+        <td><input type="radio" name="plan3" value="2"></td>
+        <td><input type="radio" name="plan3" value="3"></td>
+        <td><input type="radio" name="plan3" value="4"></td></tr>
+    </tbody>
+  </table>
+  <div id="support-plan" class="support-section"></div>
+  </div>
+  <h2>التنوع في استراتيجيات التدريس</h2>
+  <div class="section">
+  <table>
+    <thead><tr><th>العنصر</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      <tr><td>ينوع استراتيجيات التعلم بما يتناسب وطبيعة الدرس</td>
+        <td><input type="radio" name="strategies1" value="1" required></td>
+        <td><input type="radio" name="strategies1" value="2"></td>
+        <td><input type="radio" name="strategies1" value="3"></td>
+        <td><input type="radio" name="strategies1" value="4"></td></tr>
+      <tr><td>يستخدم استراتيجيات تعمل على تنمية القدرة على التفكير والابداع</td>
+        <td><input type="radio" name="strategies2" value="1" required></td>
+        <td><input type="radio" name="strategies2" value="2"></td>
+        <td><input type="radio" name="strategies2" value="3"></td>
+        <td><input type="radio" name="strategies2" value="4"></td></tr>
+      <tr><td>يستخدم استراتيجيات تنمي مهارات الحوار والمناقشة</td>
+        <td><input type="radio" name="strategies3" value="1" required></td>
+        <td><input type="radio" name="strategies3" value="2"></td>
+        <td><input type="radio" name="strategies3" value="3"></td>
+        <td><input type="radio" name="strategies3" value="4"></td></tr>
+    </tbody>
+  </table>
+  <div id="support-strategies" class="support-section"></div>
+  </div>
+  <h2>إدارة الصف</h2>
+  <div class="section">
+  <table>
+    <thead><tr><th>العنصر</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      <tr><td>مراعاة الفروق الفردية بين المتعلمين</td>
+        <td><input type="radio" name="classroom1" value="1" required></td>
+        <td><input type="radio" name="classroom1" value="2"></td>
+        <td><input type="radio" name="classroom1" value="3"></td>
+        <td><input type="radio" name="classroom1" value="4"></td></tr>
+      <tr><td>توجيه المتعلمين لتطبيق القوانين والتعليمات الصفية</td>
+        <td><input type="radio" name="classroom2" value="1" required></td>
+        <td><input type="radio" name="classroom2" value="2"></td>
+        <td><input type="radio" name="classroom2" value="3"></td>
+        <td><input type="radio" name="classroom2" value="4"></td></tr>
+      <tr><td>تعزيز الانضباط وتنظيم التفاعل والتواصل بين الطلاب</td>
+        <td><input type="radio" name="classroom3" value="1" required></td>
+        <td><input type="radio" name="classroom3" value="2"></td>
+        <td><input type="radio" name="classroom3" value="3"></td>
+        <td><input type="radio" name="classroom3" value="4"></td></tr>
+      <tr><td>تنظيم الطلاب بما يناسب الموقف المدرسي</td>
+        <td><input type="radio" name="classroom4" value="1" required></td>
+        <td><input type="radio" name="classroom4" value="2"></td>
+        <td><input type="radio" name="classroom4" value="3"></td>
+        <td><input type="radio" name="classroom4" value="4"></td></tr>
+    </tbody>
+  </table>
+  <div id="support-classroom" class="support-section"></div>
+  </div>
+  <h2>توظيف التقنية ووسائل التعلم المناسبة</h2>
+  <div class="section">
+  <table>
+    <thead><tr><th>العنصر</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      <tr><td>تنوع تقنيات ووسائل التعلم المناسبة لتحقيق الأهداف</td>
+        <td><input type="radio" name="tech1" value="1" required></td>
+        <td><input type="radio" name="tech1" value="2"></td>
+        <td><input type="radio" name="tech1" value="3"></td>
+        <td><input type="radio" name="tech1" value="4"></td></tr>
+      <tr><td>إكساب الطلاب قدرات التأمل، الملاحظة، التفكير العلمي وحل المشكلات</td>
+        <td><input type="radio" name="tech2" value="1" required></td>
+        <td><input type="radio" name="tech2" value="2"></td>
+        <td><input type="radio" name="tech2" value="3"></td>
+        <td><input type="radio" name="tech2" value="4"></td></tr>
+    </tbody>
+  </table>
+  <div id="support-tech" class="support-section"></div>
+  </div>
+  <h2>تهيئة بيئة تعليمية</h2>
+  <div class="section">
+  <table>
+    <thead><tr><th>العنصر</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      <tr><td>توفير بيئة آمنة تشجع على التعلم</td>
+        <td><input type="radio" name="env1" value="1" required></td>
+        <td><input type="radio" name="env1" value="2"></td>
+        <td><input type="radio" name="env1" value="3"></td>
+        <td><input type="radio" name="env1" value="4"></td></tr>
+      <tr><td>توفير بيئة تحقق الأمان النفسي والاحترام المتبادل</td>
+        <td><input type="radio" name="env2" value="1" required></td>
+        <td><input type="radio" name="env2" value="2"></td>
+        <td><input type="radio" name="env2" value="3"></td>
+        <td><input type="radio" name="env2" value="4"></td></tr>
+      <tr><td>تمكين المتعلمين من التعبير عن أنفسهم ومشاركة الأفكار مع الأقران</td>
+        <td><input type="radio" name="env3" value="1" required></td>
+        <td><input type="radio" name="env3" value="2"></td>
+        <td><input type="radio" name="env3" value="3"></td>
+        <td><input type="radio" name="env3" value="4"></td></tr>
+      <tr><td>إثارة دافعية المتعلمين عبر التنويع في أساليب التعلم</td>
+        <td><input type="radio" name="env4" value="1" required></td>
+        <td><input type="radio" name="env4" value="2"></td>
+        <td><input type="radio" name="env4" value="3"></td>
+        <td><input type="radio" name="env4" value="4"></td></tr>
+    </tbody>
+  </table>
+  <div id="support-env" class="support-section"></div>
+  </div>
+  <h2>تنوع أساليب وأدوات التقييم</h2>
+  <div class="section">
+  <table>
+    <thead><tr><th>العنصر</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      <tr><td>استخدام مصادر تقويم متنوعة مثل الملاحظة، المحادثة، الاختبار</td>
+        <td><input type="radio" name="assessment1" value="1" required></td>
+        <td><input type="radio" name="assessment1" value="2"></td>
+        <td><input type="radio" name="assessment1" value="3"></td>
+        <td><input type="radio" name="assessment1" value="4"></td></tr>
+      <tr><td>توظيف المهام الأدائية والاختبارات في التقويم</td>
+        <td><input type="radio" name="assessment2" value="1" required></td>
+        <td><input type="radio" name="assessment2" value="2"></td>
+        <td><input type="radio" name="assessment2" value="3"></td>
+        <td><input type="radio" name="assessment2" value="4"></td></tr>
+      <tr><td>طرح أسئلة تعزز عمليات التفكير العليا</td>
+        <td><input type="radio" name="assessment3" value="1" required></td>
+        <td><input type="radio" name="assessment3" value="2"></td>
+        <td><input type="radio" name="assessment3" value="3"></td>
+        <td><input type="radio" name="assessment3" value="4"></td></tr>
+      <tr><td>استخدام أنواع التقويم (القبلي، التكويني، النهائي)</td>
+        <td><input type="radio" name="assessment4" value="1" required></td>
+        <td><input type="radio" name="assessment4" value="2"></td>
+        <td><input type="radio" name="assessment4" value="3"></td>
+        <td><input type="radio" name="assessment4" value="4"></td></tr>
+    </tbody>
+  </table>
+  <div id="support-assessment" class="support-section"></div>
+  </div>
+  <h2>تقييم الأدوات المساندة</h2>
+  <div class="section">
+  <table>
+    <thead>
+      <tr><th>الأداة</th><th>مفعل</th><th>مفعل إلى حد ما</th><th>غير مفعل</th><th>ملاحظات</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>يعمل على تحسين نتائج المتعلمين بطريقة علمية</td>
+        <td><input type="radio" name="tool1" value="مفعل" required></td>
+        <td><input type="radio" name="tool1" value="مفعل إلى حد ما"></td>
+        <td><input type="radio" name="tool1" value="غير مفعل"></td>
+        <td><input type="text" name="note_tool1"></td>
+      </tr>
+      <tr>
+        <td>يفعّل ويتابع منصة مدرستي</td>
+        <td><input type="radio" name="tool2" value="مفعل" required></td>
+        <td><input type="radio" name="tool2" value="مفعل إلى حد ما"></td>
+        <td><input type="radio" name="tool2" value="غير مفعل"></td>
+        <td><input type="text" name="note_tool2"></td>
+      </tr>
+      <tr>
+        <td>التفاعل مع المجتمع المهني (زيارات، ورش عمل)</td>
+        <td><input type="radio" name="tool3" value="مفعل" required></td>
+        <td><input type="radio" name="tool3" value="مفعل إلى حد ما"></td>
+        <td><input type="radio" name="tool3" value="غير مفعل"></td>
+        <td><input type="text" name="note_tool3"></td>
+      </tr>
+      <tr>
+        <td>التفاعل مع أولياء الأمور</td>
+        <td><input type="radio" name="tool4" value="مفعل" required></td>
+        <td><input type="radio" name="tool4" value="مفعل إلى حد ما"></td>
+        <td><input type="radio" name="tool4" value="غير مفعل"></td>
+        <td><input type="text" name="note_tool4"></td>
+      </tr>
+      <tr>
+        <td>تحليل نتائج المتعلمين وبناء أهداف تعليمية</td>
+        <td><input type="radio" name="tool5" value="مفعل" required></td>
+        <td><input type="radio" name="tool5" value="مفعل إلى حد ما"></td>
+        <td><input type="radio" name="tool5" value="غير مفعل"></td>
+        <td><input type="text" name="note_tool5"></td>
+      </tr>
+    </tbody>
+  </table>
+  <div id="support-tool" class="support-section"></div>
+  </div>
+<div class="section">
+<label>التوصيات والملاحظات:</label>
+<textarea name="recommendations" class="recommendations" placeholder="اكتب التوصيات والملاحظات هنا"></textarea>
+</div>
+<div class="section">
+<label>توقيع المعلم:</label>
+<canvas id="teacherSignPad" class="signature-pad"></canvas>
+<button type="button" onclick="teacherSigPad.clear()">مسح التوقيع</button>
+</div>
+<div class="section">
+<label>توقيع الزائر:</label>
+<canvas id="evaluatorSignPad" class="signature-pad"></canvas>
+<button type="button" onclick="evaluatorSigPad.clear()">مسح التوقيع</button>
+</div>
+<div class="button-group">
+<button type="button" id="waBtn">إرسال التقييم عبر الواتساب</button>
+<button type="button" onclick="printForm()">طباعة</button>
+<button type="reset" onclick="teacherSigPad.clear(); evaluatorSigPad.clear();">إعادة تعيين</button>
+</div>
+</form>
+<footer>
+جميع حقوق التنفيذ محفوظة لمصطفى بوحسن © 2025
+</footer>
+<script>
+function previewLogo(event) {
+  const reader = new FileReader();
+  reader.onload = function(){ document.getElementById('logoPreview').src = reader.result; }
+  reader.readAsDataURL(event.target.files[0]);
+}
+const supportPrograms = {
+  plan: `<ul>
+            <li><a href="https://www.niepd.sa" target="_blank">برنامج تخطيط التدريس الفعال - NIEPD</a></li>
+            <li><a href="https://doroob.sa" target="_blank">دورة تصميم الخطط التعليمية - دروب</a></li>
+         </ul>`,
+  strategies: `<ul>
+                  <li><a href="https://www.niepd.sa" target="_blank">استراتيجيات التدريس النشط - NIEPD</a></li>
+                  <li><a href="https://doroob.sa" target="_blank">التعلم التعاوني والتفاعلي - دروب</a></li>
+                </ul>`,
+  classroom: `<ul>
+                <li><a href="https://www.niepd.sa" target="_blank">إدارة الصف الذكي - NIEPD</a></li>
+                <li><a href="https://doroob.sa" target="_blank">مهارات إدارة الفصل الدراسي - دروب</a></li>
+              </ul>`,
+  tech: `<ul>
+          <li><a href="https://www.niepd.sa" target="_blank">توظيف التقنية في التعليم - NIEPD</a></li>
+          <li><a href="https://doroob.sa" target="_blank">التعلم الإلكتروني وأدوات التدريس - دروب</a></li>
+         </ul>`,
+  env: `<ul>
+          <li><a href="https://doroob.sa" target="_blank">بناء بيئة تعلم محفزة - دروب</a></li>
+        </ul>`,
+  assessment: `<ul>
+                <li><a href="https://acpd.etec.gov.sa" target="_blank">تصميم أدوات التقييم - الأكاديمية الوطنية للتقويم والقياس</a></li>
+                <li><a href="https://doroob.sa" target="_blank">التقويم التكويني والنهائي - دروب</a></li>
+              </ul>`,
+  tool: `<ul>
+          <li><a href="https://www.niepd.sa" target="_blank">تعزيز التفاعل مع المنصات الرقمية - NIEPD</a></li>
+        </ul>`
+};
+function checkSupport() {
+  const sections = [
+    {prefix:'plan',id:'support-plan',count:3},
+    {prefix:'strategies',id:'support-strategies',count:3},
+    {prefix:'classroom',id:'support-classroom',count:4},
+    {prefix:'tech',id:'support-tech',count:2},
+    {prefix:'env',id:'support-env',count:4},
+    {prefix:'assessment',id:'support-assessment',count:4},
+    {prefix:'tool',id:'support-tool',count:5}
+  ];
+  sections.forEach(section => {
+    let show = false;
+    for(let i = 1; i <= section.count; i++) {
+      const radios = document.querySelectorAll('input[name="'+section.prefix+i+'"]');
+      radios.forEach(radio => {
+        if(radio.checked && (radio.value==='1' || radio.value==='2')){
+          show = true;
+          return;
+        }
+      });
+    }
+    const el = document.getElementById(section.id);
+    if(el){
+      el.style.display = show ? 'block' : 'none';
+      el.innerHTML = show ? `<strong>برامج دعم ${section.prefix}</strong>: ` + supportPrograms[section.prefix] : '';
+    }
+  });
+}
+document.addEventListener('change', e => {
+  if(e.target.type === 'radio') checkSupport();
+});
+
+let teacherSigPad, evaluatorSigPad;
+function initSignaturePad(canvasId){
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = '#02665e';
+  ctx.lineWidth = 2;
+  let drawing = false;
+  const start = (x, y) => { drawing = true; ctx.beginPath(); ctx.moveTo(x, y); }
+  const write = (x, y) => { if (!drawing) return; ctx.lineTo(x, y); ctx.stroke(); }
+  canvas.addEventListener('mousedown', e => start(e.offsetX, e.offsetY));
+  canvas.addEventListener('mousemove', e => write(e.offsetX, e.offsetY));
+  canvas.addEventListener('mouseup', e => { drawing = false; });
+  canvas.addEventListener('mouseleave', e => { drawing = false; });
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches[0];
+    start(t.clientX - r.left, t.clientY - r.top);
+  }, { passive: false });
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches[0];
+    write(t.clientX - r.left, t.clientY - r.top);
+  }, { passive: false });
+  canvas.addEventListener('touchend', e => { e.preventDefault(); drawing = false; }, { passive: false });
+  return {
+    clear: () => ctx.clearRect(0, 0, canvas.width, canvas.height),
+    toDataURL: () => canvas.toDataURL()
+  };
+}
+window.onload = () => {
+  teacherSigPad = initSignaturePad('teacherSignPad');
+  evaluatorSigPad = initSignaturePad('evaluatorSignPad');
+  checkSupport();
+};
+function validateForm() {
+  const form = document.getElementById('evaluationForm');
+  const requiredFields = ['teacherName', 'visitDate', 'visitNumber', 'visitorName'];
+  for (let name of requiredFields) {
+    let el = form.querySelector('[name="'+name+'"]');
+    if (!el.value) {
+      alert('يرجى تعبئة جميع الحقول الأساسية');
+      el.focus();
+      return false;
+    }
+  }
+  function isSignatureDrawn(canvasId){
+    let canvas=document.getElementById(canvasId);
+    let ctx=canvas.getContext('2d');
+    let data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    return Array.from(data).some(c => c!==0 && c!==255);
+  }
+  if (!isSignatureDrawn('teacherSignPad')) {
+    alert('يرجى توقيع المعلم على اللوحة المخصصة');
+    return false;
+  }
+  if (!isSignatureDrawn('evaluatorSignPad')) {
+    alert('يرجى توقيع الزائر على اللوحة المخصصة');
+    return false;
+  }
+  return true;
+}
+document.querySelector('#waBtn').onclick = function() {
+  if (!validateForm()) return;
+  const form = document.getElementById('evaluationForm');
+  const fd = new FormData(form);
+  let message = 'تقييم زيارة صفية:\n\n';
+  message += 'اسم المعلم: ' + fd.get('teacherName') + '\n';
+  message += 'التخصص: ' + fd.get('teacherSpecialty') + '\n';
+  message += 'الصف/الفصل: ' + fd.get('classRoom') + '\n';
+  message += 'عنوان الدرس: ' + fd.get('lessonTitle') + '\n';
+  message += 'تاريخ الزيارة: ' + fd.get('visitDate') + '\n';
+  message += 'رقم الزيارة: ' + fd.get('visitNumber') + '\n';
+  message += 'اسم الزائر: ' + fd.get('visitorName') + '\n\n';
+  message += 'توصيات/ملاحظات:\n' + (fd.get('recommendations') || '') + '\n\n';
+  message += 'توقيع المعلم: (صورة)\n' + teacherSigPad.toDataURL() + '\n\n';
+  message += 'توقيع الزائر: (صورة)\n' + evaluatorSigPad.toDataURL() + '\n\n';
+  const url = 'https://wa.me/?text=' + encodeURIComponent(message);
+  window.open(url, '_blank');
+};
+function printForm() {
+  if (!validateForm()) return;
+  window.print();
+}
+document.querySelector('button[type="reset"]').onclick = function() {
+  teacherSigPad.clear();
+  evaluatorSigPad.clear();
+};
+</script>
+</body>
+</html>
